@@ -34,6 +34,18 @@
     <!-- The rail avatar is above the fold on every desktop route. Keep this in
          sync with profile.avatarSrc in src/data/profile.ts. -->
     <link rel="preload" as="image" href="/hire/jasper/photo.webp" fetchpriority="high" media="(min-width: 1100px)" />
+    <!-- Home's Acquisition Lab tile: its front screen is the phone LCP but is
+         only found once the app renders, so Home (and only Home: every route
+         shares this file) asks for it right away. The /hire/ base is written
+         by hand because Vite does not rewrite paths inside inline scripts.
+         Keep in step with ACQ.shots[0] in src/data/builds.json. -->
+    <script>
+      if (/^\/hire\/?$/.test(location.pathname)) {
+        var acq = document.createElement('link');
+        acq.rel = 'preload'; acq.as = 'image'; acq.href = '/hire/jasper/shots/acq1.webp'; acq.fetchPriority = 'high';
+        document.head.appendChild(acq);
+      }
+    </script>
 
     <!-- Open Graph / social share. public/og-image.jpg is this site's own
          preview (scripts/og-image.mjs); it used to borrow the main site's. -->
@@ -72,7 +84,7 @@
       })();
     </script>
     <noscript><style>#boot { display: none; }</style></noscript>
-    <script type="module" crossorigin src="/hire/assets/index-CS09qdxL.js"></script>
+    <script type="module" crossorigin src="/hire/assets/index-Bgk8Bcpm.js"></script>
     <link rel="stylesheet" crossorigin href="/hire/assets/index-BMA66o3Q.css">
   </head>
   <body>
